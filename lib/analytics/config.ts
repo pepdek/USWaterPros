@@ -14,6 +14,8 @@ export const EVENTS = [
   'phone_click', 'sms_click', 'schedule_cta_click',
   // Engagement
   'service_page_viewed', 'city_page_viewed', 'location_page_viewed', 'scroll_depth', 'faq_open', 'outbound_click', 'exit_intent_shown', 'page_404',
+  // Retail shop. GA4 ecommerce payloads are also pushed as { event, ecommerce } on the dataLayer.
+  'view_item', 'view_item_list', 'add_to_cart', 'begin_checkout', 'purchase',
 ] as const;
 export type EventName = (typeof EVENTS)[number];
 

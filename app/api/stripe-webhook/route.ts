@@ -7,15 +7,23 @@ import { sendCustomerMail } from '@/lib/mail';
 import { orderConfirmed, orderRef } from '@/lib/emails/orderConfirmed';
 import { SUPPORT_EMAIL } from '@/lib/constants';
 import { verifyStripeSignature } from '@/lib/stripeSig';
+import { recordRetailOrder } from '@/lib/shop/fulfill';
 
 // Stripe tells us a payment finished. We verify the signature, then mark the lead paid and the job scheduled in the CRM.
+// Retail shop payments are split off first so they never enter the install lead update.
 export const dynamic = 'force-dynamic';
 
 export async function POST(req: NextRequest) {
-  const secret = process.env.STRIPE_WEBHOOK_SECRET;
+  const secrets = [process.env.STRIPE_WEBHOOK_SECRET, process.env.STRIPE_RETAIL_WEBHOOK_SECRET].filter((s): s is string => !!s);
   const raw = await req.text();
-  if (!secret || !verifyStripeSignature(raw, req.headers.get('stripe-signature') ?? '', secret)) return NextResponse.json({ ok: false }, { status: 400 });
+  const header = req.headers.get('stripe-signature') ?? '';
+  if (!secrets.length || !secrets.some((secret) => verifyStripeSignature(raw, header, secret))) return NextResponse.json({ ok: false }, { status: 400 });
   const ev = JSON.parse(raw);
+  const retailSession = ev.data?.object;
+  if (retailSession?.metadata?.order_type === 'retail' && (ev.type === 'checkout.session.completed' || ev.type === 'checkout.session.async_payment_succeeded')) {
+    await recordRetailOrder(retailSession).catch((e) => console.error('retail webhook', e));
+    return NextResponse.json({ ok: true });
+  }
   if (ev.type !== 'checkout.session.completed') return NextResponse.json({ ok: true });
   const s = ev.data.object;
   const leadId = s.metadata?.lead_id, tier = tierById(s.metadata?.tier ?? '');

@@ -200,6 +200,13 @@ export default function Wizard() {
           {step === 'waitlist' && (<>
             <Bot>We&apos;re not installing in {zip} just yet. We are in {SERVED_AREA}, and we&apos;re growing.</Bot>
             <Card>
+              <p className="text-[15px]">You can still shop equipment shipped to your home, or ask about installation help.</p>
+              <div className="mt-3 flex flex-wrap gap-3">
+                <a href="/shop" className="underline font-semibold">Shop products shipped to your home</a>
+                <a href="/install-help" className="underline font-semibold">Find installation help</a>
+              </div>
+            </Card>
+            <Card>
               <div className="flex flex-col gap-3">
                 <label><Label>Name</Label><input className={input} autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} /></label>
                 <label><Label>Mobile</Label><input className={input} type="tel" autoComplete="tel" value={phone} onChange={(e) => setPhone(e.target.value)} /></label>

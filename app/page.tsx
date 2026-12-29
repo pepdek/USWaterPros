@@ -88,6 +88,15 @@ export default function Home() {
           <Link key={p.label} href={p.href} className={`chip shrink-0 lowercase hover:!bg-navy hover:!text-white ${i === 0 ? '!bg-navy !text-white' : ''}`}>{p.label}</Link>
         ))}
       </nav>
+      <section className="mx-auto max-w-6xl px-4 py-10">
+        <div className="panel p-6 md:p-8 md:flex md:items-center md:justify-between md:gap-8">
+          <div>
+            <h2 className="!text-[28px]">Shop water filters shipped anywhere in the US</h2>
+            <p className="mt-2">Equipment only, for homes outside the local install visit. Pierce County installs stay on the packages above.</p>
+          </div>
+          <Link href="/shop" className="btn btn-secondary mt-4 md:mt-0">Shop Filters</Link>
+        </div>
+      </section>
       <Faq />
       <p className="mx-auto max-w-3xl px-4 pt-6 text-center font-sans text-[clamp(1.5rem,1rem+1.6vw,2.2rem)] font-bold tracking-[-0.03em] text-ink !py-0">Turn on the tap and stop thinking about it.</p>
       <p className="text-center text-[14px] font-light text-[#5b6472] !pt-2">Or keep guessing and buying jugs.</p>

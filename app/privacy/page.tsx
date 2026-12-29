@@ -45,6 +45,7 @@ export default function Privacy() {
         <li>Stripe, which processes card payments for orders. Stripe receives your payment details directly; we do not store card numbers</li>
         <li>Google (Tag Manager and Analytics) for site analytics</li>
         <li>Technicians or partners who perform your service, only what they need to contact you and do the work</li>
+        <li>For nationwide shop orders, the dropship supplier (Waterdrop or Crystal Quest) and the carrier that delivers the package. See the <a href="/shop/privacy" className="underline">shop privacy draft</a>.</li>
       </ul>
       <p>We may also disclose information if the law requires it, or in a sale or reorganization of our business. We do not sell your personal information or share it for third-party advertising.</p>
 
