@@ -38,6 +38,9 @@ Defined in `lib/analytics/config.ts`. Conversions (key events) are marked **KEY*
 | `outbound_click` | Citation or other external link clicked | link_domain |
 | `exit_intent_shown` | Exit-intent popup shown | element |
 | `tool_start` / `tool_result` | A /tools page tool is first used / produces a result | tool_name, result_bucket, result_value |
+| `view_item` / `add_to_cart` / `begin_checkout` / `purchase` | Retail shop product view, cart add, checkout start, verified paid order | ecommerce.items, value, currency; purchase also sends transaction_id |
+
+The shop pushes GA4 ecommerce objects to the existing dataLayer. The published GTM container does not yet forward `view_item`, `add_to_cart`, `begin_checkout` or `purchase`. Add those names to the custom-event trigger and a GA4 ecommerce tag before ads. Do not publish that GTM change until the owner approves a live tracking update. Keep retail `purchase` separate from install lead conversions.
 
 Every event also carries: `traffic_source` (paid / ai / organic / direct / referral / social / email; `ai` = ChatGPT, Claude, Perplexity, Gemini, Copilot and similar, source shows which one), `lead_source` (e.g. `google / cpc / campaign`), `device_type`, `city` (once known), and `page_path`.
 

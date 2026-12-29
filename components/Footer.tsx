@@ -6,8 +6,8 @@ import { LOCATIONS } from '@/lib/locations';
 import { STORE } from '@/lib/store';
 
 // ponytail: no About or Reviews links until those sections exist.
-const COMPANY = [['Pricing', '/pricing'], ['Tools & Resources', '/tools'], ['Find Your System', '/quiz'], ['Process', '/#process'], ['Support', '/support'], ['FAQ', '/#faq']];
-const LEGAL = [['Terms', '/terms'], ['Privacy', '/privacy']];
+const COMPANY = [['Pricing', '/pricing'], ['Shop Filters', '/shop'], ['Tools & Resources', '/tools'], ['Find Your System', '/quiz'], ['Process', '/#process'], ['Support', '/support'], ['FAQ', '/#faq']];
+const LEGAL = [['Terms', '/terms'], ['Privacy', '/privacy'], ['Shop shipping', '/shop/shipping-and-returns'], ['Shop privacy', '/shop/privacy']];
 
 function Col({ title, links }: { title: string; links: string[][] }) {
   return (

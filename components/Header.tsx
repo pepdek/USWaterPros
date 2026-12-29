@@ -1,11 +1,13 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import WizardButton from '@/components/store/WizardButton';
 import Link from 'next/link';
 import Icon from './Icon';
 import { PHONE, PHONE_HREF } from '@/lib/constants';
 import { SERVICES } from '@/lib/services';
 import { CITIES } from '@/lib/cities';
+import { useCart } from '@/components/shop/CartProvider';
 
 const SERVICE_LINKS = SERVICES.map((s) => [s.name, `/services/${s.slug}`]);
 const AREA_LINKS = CITIES.map((c) => [`${c.name}, WA`, `/services/whole-home-water-filtration-${c.slug}`]);
@@ -37,6 +39,9 @@ function Dropdown({ label, links }: { label: string; links: string[][] }) {
 export default function Header() {
   const [menu, setMenu] = useState(false);
   const [solid, setSolid] = useState(false);
+  const path = usePathname();
+  const shop = path.startsWith('/shop') || path === '/install-help';
+  const { count } = useCart();
   // On dark-hero pages the header is light-on-dark only while the hero is under it.
   useEffect(() => {
     const f = () => { const h = document.querySelector('main > :first-child'); setSolid(!!h && h.getBoundingClientRect().bottom < 80); };
@@ -80,6 +85,7 @@ export default function Header() {
           <Link href="/pricing" className="min-h-11 inline-flex items-center text-[14px] font-medium text-ink/75 hover:text-ink hdr-t transition-colors">Pricing</Link>
           <Link href="/#process" className="min-h-11 inline-flex items-center text-[14px] font-medium text-ink/75 hover:text-ink hdr-t transition-colors">Process</Link>
           <Link href="/tools" className="min-h-11 inline-flex items-center text-[14px] font-medium text-ink/75 hover:text-ink hdr-t transition-colors">Tools</Link>
+          <Link href="/shop" className="min-h-11 inline-flex items-center text-[14px] font-medium text-ink/75 hover:text-ink hdr-t transition-colors">Shop Filters</Link>
         </nav>
 
         <div className="flex items-center gap-2">
@@ -87,14 +93,21 @@ export default function Header() {
             <svg className="2xl:hidden" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8.1 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z" /></svg>
             <span className="hidden 2xl:inline">{PHONE}</span>
           </a>
-          <WizardButton className="btn btn-sm btn-cta hidden md:inline-flex">Get Instant Price</WizardButton>
+          {shop ? (
+            <>
+              <Link href="/install-help" className="hidden md:inline-flex min-h-11 items-center text-[14px] font-medium text-ink/75 hover:text-ink">Installation help</Link>
+              <Link href="/shop/cart" className="btn btn-sm btn-secondary !px-3">Cart{count ? ` (${count})` : ''}</Link>
+            </>
+          ) : (
+            <WizardButton className="btn btn-sm btn-cta hidden md:inline-flex">Get Instant Price</WizardButton>
+          )}
           <button ref={menuBtn} type="button" aria-label="Open menu" aria-expanded={menu} onClick={() => setMenu(true)}
             className="tap md:hidden inline-flex min-h-12 min-w-12 items-center justify-center rounded-full text-ink hdr-t">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
           </button>
         </div>
       </div>
-      <Link href="/quiz" className="md:hidden flex items-center justify-center min-h-10 border-t border-black/[.06] text-[13px] font-medium text-ink/70 hdr-t">Not sure which system? <span aria-hidden className="ml-1">→</span></Link>
+      {!shop && <Link href="/quiz" className="md:hidden flex items-center justify-center min-h-10 border-t border-black/[.06] text-[13px] font-medium text-ink/70 hdr-t">Not sure which system? <span aria-hidden className="ml-1">→</span></Link>}
       </div>
 
       {menu && (
@@ -106,7 +119,7 @@ export default function Header() {
             </button>
           </div>
           <div className="mx-auto max-w-6xl px-4 pb-10 flex flex-col gap-8 md:gap-10">
-            <WizardButton className="btn btn-cta" onClick={close}>Get Instant Price →</WizardButton>
+            {shop ? <Link href="/shop/cart" onClick={close} className="btn btn-cta">Cart{count ? ` (${count})` : ''}</Link> : <WizardButton className="btn btn-cta" onClick={close}>Get Instant Price →</WizardButton>}
             {([['Services', SERVICE_LINKS], ['Service Areas', AREA_LINKS]] as [string, string[][]][]).map(([h, links]) => (
               <div key={h}>
                 <p className="text-xl font-bold text-ink">{h}</p>
@@ -116,6 +129,8 @@ export default function Header() {
             <Link href="/pricing" onClick={close} className="text-xl font-bold text-ink min-h-12">Pricing</Link>
             <Link href="/#process" onClick={close} className="text-xl font-bold text-ink min-h-12">Process</Link>
             <Link href="/tools" onClick={close} className="text-xl font-bold text-ink min-h-12">Tools</Link>
+            <Link href="/shop" onClick={close} className="text-xl font-bold text-ink min-h-12">Shop Filters</Link>
+            {shop && <Link href="/install-help" onClick={close} className="text-xl font-bold text-ink min-h-12">Installation help</Link>}
             <a href={PHONE_HREF} className="btn btn-secondary">{PHONE}</a>
           </div>
         </div>

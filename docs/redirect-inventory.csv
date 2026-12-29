@@ -55,3 +55,41 @@ old_url,status_today,has_traffic_or_links,new_destination,redirect_type,reason
 /quote,404,unknown,/,301,"GUESS: never a route in this repo (old forms were consultation-focused). If it ever existed, the closest page is the homepage ZIP field. Set type to 404 if you know it never existed."
 /estimate,404,unknown,/,301,"GUESS: never a route in this repo (old forms were consultation-focused). If it ever existed, the closest page is the homepage ZIP field. Set type to 404 if you know it never existed."
 /systems,404,unknown,/pricing,301,GUESS: not a route today. /pricing is where the three systems live. Set type to 404 if you know it never existed.
+/shop,200,unknown,,keep,New retail shop page on the preview branch.
+/shop/shipping-and-returns,200,unknown,,keep,New retail shop page on the preview branch.
+/shop/privacy,200,unknown,,keep,New retail shop page on the preview branch.
+/install-help,200,unknown,,keep,New retail shop page on the preview branch.
+/shop/whole-house-water-filters,200,unknown,,keep,New retail shop page on the preview branch.
+/shop/under-sink-reverse-osmosis,200,unknown,,keep,New retail shop page on the preview branch.
+/shop/under-sink-water-filters,200,unknown,,keep,New retail shop page on the preview branch.
+/shop/countertop-water-filters,200,unknown,,keep,New retail shop page on the preview branch.
+/shop/shower-filters,200,unknown,,keep,New retail shop page on the preview branch.
+/shop/refrigerator-water-filters,200,unknown,,keep,New retail shop page on the preview branch.
+/shop/replacement-filters,200,unknown,,keep,New retail shop page on the preview branch.
+/shop/water-softeners,200,unknown,,keep,New retail shop page on the preview branch.
+/shop/well-water-and-iron-filters,200,unknown,,keep,New retail shop page on the preview branch.
+/shop/uv-water-purifiers,200,unknown,,keep,New retail shop page on the preview branch.
+/shop/commercial-water-filtration,200,unknown,,keep,New retail shop page on the preview branch.
+/shop/products/waterdrop-g3p600,200,unknown,,keep,New retail shop page on the preview branch.
+/shop/products/waterdrop-g3p800,200,unknown,,keep,New retail shop page on the preview branch.
+/shop/products/crystal-quest-thunder-4000m,200,unknown,,keep,New retail shop page on the preview branch.
+/shop/products/waterdrop-tsv-a,200,unknown,,keep,New retail shop page on the preview branch.
+/shop/products/waterdrop-c2s,200,unknown,,keep,New retail shop page on the preview branch.
+/shop/products/crystal-quest-countertop-80000,200,unknown,,keep,New retail shop page on the preview branch.
+/shop/products/waterdrop-whf2e-pc,200,unknown,,keep,New retail shop page on the preview branch.
+/shop/products/crystal-quest-whole-house-2-stage,200,unknown,,keep,New retail shop page on the preview branch.
+/shop/products/crystal-quest-whole-house-3-stage,200,unknown,,keep,New retail shop page on the preview branch.
+/shop/products/waterdrop-whf21-sh,200,unknown,,keep,New retail shop page on the preview branch.
+/shop/products/waterdrop-whf3t-fg,200,unknown,,keep,New retail shop page on the preview branch.
+/shop/products/crystal-quest-well-water-test,200,unknown,,keep,New retail shop page on the preview branch.
+/shop/products/crystal-quest-shower-filter,200,unknown,,keep,New retail shop page on the preview branch.
+/shop/products/crystal-quest-shower-cartridge,200,unknown,,keep,New retail shop page on the preview branch.
+/shop/products/waterdrop-ge-mxrc-compatible,200,unknown,,keep,New retail shop page on the preview branch.
+/shop/products/crystal-quest-fridge-inline,200,unknown,,keep,New retail shop page on the preview branch.
+/shop/products/waterdrop-g3p600-replacement,200,unknown,,keep,New retail shop page on the preview branch.
+/shop/products/waterdrop-g3p800-replacement,200,unknown,,keep,New retail shop page on the preview branch.
+/shop/products/waterdrop-ef10pc,200,unknown,,keep,New retail shop page on the preview branch.
+/shop/products/waterdrop-wf20fg,200,unknown,,keep,New retail shop page on the preview branch.
+/shop/products/crystal-quest-whole-house-softener,200,unknown,,keep,New retail shop page on the preview branch.
+/shop/products/crystal-quest-uv-6-gpm,200,unknown,,keep,New retail shop page on the preview branch.
+/shop/products/crystal-quest-turbo-bottleless-cooler,200,unknown,,keep,New retail shop page on the preview branch.

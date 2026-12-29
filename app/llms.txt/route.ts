@@ -28,6 +28,9 @@ ${CITIES.map((c) => `- [${c.name}, WA](${BASE}/services/whole-home-water-filtrat
 - [Find your system quiz](${BASE}/quiz)
 - [Privacy](${BASE}/privacy)
 - [Terms](${BASE}/terms)
+- [Shop: equipment-only filters shipped in the US](${BASE}/shop)
+- [Shop shipping and returns](${BASE}/shop/shipping-and-returns)
+- [Installation help](${BASE}/install-help)
 `;
   return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 }
