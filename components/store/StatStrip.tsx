@@ -1,6 +1,5 @@
 import { STORE } from '@/lib/store';
 
-// Four proof numbers under the hero copy: big ink numerals, small gray labels, a hairline above.
 export default function StatStrip() {
   const stats: [React.ReactNode, string][] = [
     [`${STORE.from}+`, 'Starting price'],
@@ -9,11 +8,11 @@ export default function StatStrip() {
     ['Tacoma', 'Locally owned'],
   ];
   return (
-    <dl className="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-x-8 gap-y-7 border-t-2 border-ink/80 pt-6">
+    <dl className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-x-8 gap-y-6 border-t border-[color:var(--border)] pt-6">
       {stats.map(([n, l]) => (
         <div key={l} className="flex flex-col-reverse gap-1">
-          <dt className="font-mono text-[13px] font-semibold uppercase tracking-[.16em] text-[#5b6472] whitespace-nowrap">{l}</dt>
-          <dd className="font-mono text-[40px] font-bold leading-none tracking-[.005em] whitespace-nowrap text-ink">{n}</dd>
+          <dt className="text-[12px] font-medium uppercase tracking-[.04em] text-[color:var(--muted)]">{l}</dt>
+          <dd className="font-mono text-[28px] sm:text-[32px] font-semibold leading-none text-ink">{n}</dd>
         </div>
       ))}
     </dl>

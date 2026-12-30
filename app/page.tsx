@@ -14,6 +14,8 @@ import WhyUs from '@/components/store/WhyUs';
 import CalmProblem from '@/components/store/CalmProblem';
 import { TIERS, formatUSD } from '@/lib/pricing';
 import { STORE } from '@/lib/store';
+import { HOME_FAQS } from '@/components/Faq';
+import { homeLd } from '@/lib/ld';
 import Link from 'next/link';
 import Image from 'next/image';
 
@@ -35,13 +37,14 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <main id="main">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homeLd(HOME_FAQS)) }} />
       <HeroSection />
       <PlatformBanner />
       <section id="pricing" className="bg-ice scroll-mt-24">
         <div className="mx-auto max-w-6xl px-4 py-16 md:py-20">
           <p className="eyebrow !py-0">Pick your system</p>
           <h2 className="mt-4 max-w-2xl">Three systems. One installed price each.</h2>
-          <p className="mt-3 mb-10 max-w-2xl font-light text-[#5b6472]">Installed by a licensed local plumber. {STORE.refund} <Link href="/pricing" className="underline font-medium text-ink">See what&apos;s included</Link></p>
+          <p className="mt-3 mb-10 max-w-2xl text-[color:var(--muted)]">Installed by a licensed local plumber. {STORE.refund} <Link href="/pricing" className="underline font-medium text-ink">See what&apos;s included</Link></p>
           <ProductCards variant="teaser" />
         </div>
       </section>
@@ -55,7 +58,7 @@ export default function Home() {
         <p className="eyebrow !py-0">Other situations</p>
         <ul className="mt-4 grid gap-4 md:grid-cols-2">
           {OTHER.map(([slug, blurb]) => { const s = SERVICES.find((x) => x.slug === slug)!; return (
-            <li key={slug}><Link href={`/services/${slug}`} className="tile flex items-center justify-between gap-4 p-5"><span><b className="text-ink">{s.name}</b><span className="block font-light text-[#5b6472] text-[15px]">{blurb}</span></span><span aria-hidden>→</span></Link></li>
+            <li key={slug}><Link href={`/services/${slug}`} className="tile flex items-center justify-between gap-4 p-5"><span><b className="text-ink">{s.name}</b><span className="block text-[color:var(--muted)] text-[15px]">{blurb}</span></span><span aria-hidden>→</span></Link></li>
           ); })}
         </ul>
       </div></section></div>
@@ -67,14 +70,14 @@ export default function Home() {
           <ol className="mt-8 flex flex-col gap-8 md:gap-10">
             {STEPS.map(([t, d], i) => (
               <li key={t} data-rv className="flex gap-4">
-                <span className="shrink-0 w-10 h-10 rounded-full bg-ink text-white font-semibold flex items-center justify-center shadow-[0_10px_20px_-10px_rgba(0,0,0,.6)]">{i + 1}</span>
-                <div><h3 className="text-[21px] font-semibold tracking-[-0.025em]">{t}</h3><p className="mt-1 !text-[17px] text-[#5b6472]">{d}</p></div>
+                <span className="shrink-0 w-10 h-10 rounded-full bg-ink text-white font-semibold flex items-center justify-center">{i + 1}</span>
+                <div><h3 className="text-[20px] font-semibold">{t}</h3><p className="mt-1 !text-[16px] text-[color:var(--muted)]">{d}</p></div>
               </li>
             ))}
           </ol>
         </div>
         {/* placeholder: swap for a real image */}
-        <div className="relative rounded-[32px] overflow-hidden aspect-[3/4] md:aspect-auto md:min-h-[480px] md:h-full shadow-[0_50px_90px_-50px_rgba(14,33,43,.55)]"><Image src="/images/installs/dual-tank-garage.jpg" alt="Two black filter tanks with a digital control head and a brine tank, installed side by side against a wall" fill sizes="(min-width: 768px) 45vw, 92vw" className="object-cover" /></div>
+        <div className="relative rounded-[16px] overflow-hidden aspect-[3/4] md:aspect-auto md:min-h-[480px] md:h-full border border-[color:var(--border-soft)]"><Image src="/images/installs/dual-tank-garage.jpg" alt="Two black filter tanks with a digital control head and a brine tank, installed side by side against a wall" fill sizes="(min-width: 768px) 45vw, 92vw" className="object-cover" /></div>
       </section>
       <FilterFinder />
       <section id="areas" className="mx-auto max-w-6xl px-4 py-10 text-center">
@@ -89,8 +92,8 @@ export default function Home() {
         ))}
       </nav>
       <Faq />
-      <p className="mx-auto max-w-3xl px-4 pt-6 text-center font-sans text-[clamp(1.5rem,1rem+1.6vw,2.2rem)] font-bold tracking-[-0.03em] text-ink !py-0">Turn on the tap and stop thinking about it.</p>
-      <p className="text-center text-[14px] font-light text-[#5b6472] !pt-2">Or keep guessing and buying jugs.</p>
+      <p className="mx-auto max-w-3xl px-4 pt-6 text-center font-serif text-[clamp(1.5rem,1rem+1.6vw,2.2rem)] font-semibold tracking-[-0.02em] text-ink !py-0">Turn on the tap and stop thinking about it.</p>
+      <p className="text-center text-[14px] text-[color:var(--muted)] !pt-2">Or keep guessing and buying jugs.</p>
       <StickyBottomCTA />
     </main>
   );

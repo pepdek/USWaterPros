@@ -1,7 +1,7 @@
 const { loadRows, toNextRedirects } = require('./lib/redirectMap');
 
-// Content-Security-Policy, in REPORT-ONLY mode: browsers log violations to /api/csp-report but block nothing. After a week of clean logs, rename
-// the header key below to 'Content-Security-Policy' to enforce it. 'unsafe-inline' is needed because Next.js and the GTM snippet use inline scripts
+// Content-Security-Policy is enforced. Violations still report to /api/csp-report.
+// 'unsafe-inline' is needed because Next.js and the GTM snippet use inline scripts
 // (a nonce-based policy would make every page render per request).
 const GOOGLE = 'https://www.googletagmanager.com https://www.google.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://stats.g.doubleclick.net';
 const POSTHOG = 'https://us.i.posthog.com https://us-assets.i.posthog.com';
@@ -12,7 +12,7 @@ const csp = [
   `img-src 'self' data: blob: ${GOOGLE}`,
   `connect-src 'self' ${GOOGLE} ${POSTHOG}`,
   "font-src 'self' data:",
-  'frame-src https://www.googletagmanager.com',
+  'frame-src https://www.googletagmanager.com https://www.google.com',
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self' https://checkout.stripe.com",
@@ -27,7 +27,7 @@ const securityHeaders = [
   { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
   { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=(self)' },
   { key: 'Strict-Transport-Security', value: 'max-age=31536000' },
-  { key: 'Content-Security-Policy-Report-Only', value: csp },
+  { key: 'Content-Security-Policy', value: csp },
 ];
 
 module.exports = {

@@ -25,9 +25,17 @@ export default function WaterReportTool() {
     trackEvent('tool_result', { tool_name: 'water_report', result_bucket: profileForZip(z)?.id ?? 'out_of_area' });
   }
 
-  // A ZIP handed over by the site-wide "What filter is right for you?" banner.
+  // A ZIP handed over by the homepage report form, or stored by an older visit.
   useEffect(() => {
-    try { const z = sessionStorage.getItem('wr_zip'); if (z) { sessionStorage.removeItem('wr_zip'); setZip(z); run(z); } } catch { /* storage blocked */ }
+    const fromUrl = new URLSearchParams(window.location.search).get('zip') ?? '';
+    try {
+      const stored = sessionStorage.getItem('wr_zip') ?? '';
+      if (stored) sessionStorage.removeItem('wr_zip');
+      const z = /^\d{5}$/.test(fromUrl) ? fromUrl : stored;
+      if (z) { setZip(z); run(z); }
+    } catch {
+      if (/^\d{5}$/.test(fromUrl)) { setZip(fromUrl); run(fromUrl); }
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

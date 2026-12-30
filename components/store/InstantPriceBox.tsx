@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { openWizard } from './openWizard';
-import { ZIP_EVENT } from '@/components/HeroHeadline';
+import { ZIP_EVENT } from '@/components/HeroHeadlineLive';
 import { STORE } from '@/lib/store';
 import { SMS_HREF } from '@/lib/constants';
 

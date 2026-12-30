@@ -1,0 +1,28 @@
+name: Weekly speed and SEO check
+
+on:
+  schedule:
+    - cron: '0 15 * * 1'
+  workflow_dispatch:
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Lighthouse homepage
+        run: npx --yes lighthouse@12.8.2 https://uswaterpros.com/ --only-categories=performance,accessibility,best-practices,seo --form-factor=mobile --chrome-flags="--headless --no-sandbox" --output=json --output-path=./lh-home.json --quiet
+      - name: Lighthouse pricing
+        run: npx --yes lighthouse@12.8.2 https://uswaterpros.com/pricing --only-categories=performance,accessibility,best-practices,seo --form-factor=mobile --chrome-flags="--headless --no-sandbox" --output=json --output-path=./lh-pricing.json --quiet
+      - name: Summarize
+        run: |
+          python3 - <<'PY'
+          import json
+          for name in ['lh-home.json','lh-pricing.json']:
+              d=json.load(open(name))
+              scores={k: round(v['score']*100) for k,v in d['categories'].items()}
+              print(name, scores)
+          PY

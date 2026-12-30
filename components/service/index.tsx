@@ -12,7 +12,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import Breadcrumb from '@/components/Breadcrumb';
 
-const Check = ({ children }: { children: React.ReactNode }) => <li className="flex gap-2"><span className="text-cta text-[13px] leading-[1.9]" aria-hidden>★</span>{children}</li>;
+const Check = ({ children }: { children: React.ReactNode }) => <li className="flex gap-2"><span className="text-cta text-[13px] leading-[1.9]" aria-hidden>✓</span>{children}</li>;
 
 export function ServiceHero({ s }: { s: Service }) {
   return (
@@ -112,7 +112,7 @@ export function BeforeAfterSlider({ s, beforeSrc, afterSrc }: { s: Service; befo
             <div className="absolute inset-y-0 w-0.5 bg-white" style={{ left: `${pct}%` }}><span aria-hidden className="absolute top-1/2 left-1/2 flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-navy shadow-lg text-[13px]">◂▸</span></div>
             <input type="range" min={0} max={100} value={pct} onChange={(e) => setPct(+e.target.value)} aria-label="Before and after slider" className="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize" />
           </div>
-          {!beforeSrc && <p className="mt-2 text-sm text-[#5b6472]">Illustration.</p>}
+          {!beforeSrc && <p className="mt-2 text-sm text-[color:var(--muted)]">Illustration.</p>}
         </div>
         <div className="flex flex-col gap-6">
           <p><b className="text-ink block text-lg">Before</b>{s.before}</p>
@@ -137,7 +137,7 @@ export function PricingTimeline({ s }: { s: Service }) {
         {s.kind === 'flagship' && (
           <div className="card p-8 md:p-10 !transform-none">
             <p className="eyebrow !py-0">{PRICING.flagship.label}</p>
-            <p className="font-mono text-[56px] font-bold leading-none text-ink">{flagshipPrice} <span className="font-sans text-[15px] font-medium text-[#5b6472]">{TAX_NOTE}</span></p>
+            <p className="font-mono text-[56px] font-bold leading-none text-ink">{flagshipPrice} <span className="font-sans text-[15px] font-medium text-[color:var(--muted)]">{TAX_NOTE}</span></p>
             <p className="font-semibold text-ink">What’s included</p>
             <ul className="flex flex-col gap-1">{PRICING.flagship.includes.map((i) => <Check key={i}>{i}</Check>)}<Check>Testing after installation</Check><Check>1-year warranty</Check></ul>
             <p className="mt-2 text-sm">This is our Complete system. <Link href="/pricing" className="underline font-semibold text-ink">See all three systems and prices</Link>.</p>
@@ -146,7 +146,7 @@ export function PricingTimeline({ s }: { s: Service }) {
         {addon && (
           <div className="card p-8 md:p-10 !transform-none">
             <p className="eyebrow !py-0">Add-on</p>
-            <p className="font-mono text-[56px] font-bold leading-none text-ink">{formatUSD(addon.displayPrice)} <span className="font-sans text-[15px] font-medium text-[#5b6472]">{TAX_NOTE}</span></p>
+            <p className="font-mono text-[56px] font-bold leading-none text-ink">{formatUSD(addon.displayPrice)} <span className="font-sans text-[15px] font-medium text-[color:var(--muted)]">{TAX_NOTE}</span></p>
             <p>{addon.label}, installed on the same visit as your whole-home system.</p>
             <Pill href={FLAGSHIP_HREF}>See the whole-home system</Pill>
           </div>
