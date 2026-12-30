@@ -12,7 +12,7 @@ const csp = [
   `img-src 'self' data: blob: ${GOOGLE}`,
   `connect-src 'self' ${GOOGLE} ${POSTHOG}`,
   "font-src 'self' data:",
-  'frame-src https://www.googletagmanager.com https://www.google.com',
+  'frame-src https://www.googletagmanager.com https://www.google.com https://app.netlify.com',
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self' https://checkout.stripe.com",

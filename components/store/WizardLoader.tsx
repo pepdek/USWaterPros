@@ -22,12 +22,10 @@ export default function WizardLoader() {
     const onOpen = () => load();
     document.addEventListener('click', onClick);
     window.addEventListener(WIZARD_EVENT, onOpen);
-    const t = window.setTimeout(load, 8000);
     return () => {
       cancelled = true;
       document.removeEventListener('click', onClick);
       window.removeEventListener(WIZARD_EVENT, onOpen);
-      window.clearTimeout(t);
     };
   }, []);
 

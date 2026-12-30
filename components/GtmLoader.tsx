@@ -19,7 +19,7 @@ export default function GtmLoader({ id }: { id: string }) {
     };
     const events = ['pointerdown', 'keydown', 'scroll', 'touchstart'] as const;
     events.forEach((e) => window.addEventListener(e, load, { once: true, passive: true }));
-    const t = window.setTimeout(load, 10000);
+    const t = window.setTimeout(load, 20000);
     return () => {
       events.forEach((e) => window.removeEventListener(e, load));
       window.clearTimeout(t);

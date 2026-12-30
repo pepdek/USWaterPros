@@ -20,7 +20,7 @@ export default function HeroSection() {
         </div>
         <div className="relative mx-auto w-full max-w-[520px] lg:max-w-none">
           <div className="relative aspect-[4/5] max-h-[640px] w-full overflow-hidden rounded-[16px] border border-[color:var(--border-soft)]">
-            <Image src="/images/installs/softener-carbon-garage.jpg" alt="A finished whole-home water system: black filter tank with digital control head and a brine tank, installed in a garage" fill priority sizes="(min-width: 1024px) 44vw, 92vw" className="object-cover" />
+            <Image src="/images/installs/softener-carbon-garage.jpg" alt="A finished whole-home water system: black filter tank with digital control head and a brine tank, installed in a garage" fill sizes="(min-width: 1024px) 480px, 92vw" className="object-cover" />
           </div>
           <div className="mt-4 rounded-[16px] border border-[color:var(--border-soft)] bg-white p-5">
             <p className="!p-0 text-[13px] font-medium uppercase tracking-[.04em] text-[color:var(--muted)]">Installed, tax included</p>

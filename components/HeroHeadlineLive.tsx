@@ -10,7 +10,7 @@ export default function HeroHeadlineLive({ initial }: { initial: string }) {
     let typed = false;
     const t = window.setTimeout(() => {
       fetch('/api/geo').then((r) => r.json()).then((j) => { if (!typed && j?.pain) setText(headline(j.pain as PainKey)); }).catch(() => {});
-    }, 2500);
+    }, 20000);
     const onZip = (e: Event) => { const k = painForZip(String((e as CustomEvent).detail ?? '')); if (k) { typed = true; setText(headline(k)); } };
     window.addEventListener(ZIP_EVENT, onZip);
     return () => { window.clearTimeout(t); window.removeEventListener(ZIP_EVENT, onZip); };

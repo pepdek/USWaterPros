@@ -18,7 +18,7 @@ export default function Header() {
           </Link>
           <HeaderClient phone={PHONE} phoneHref={PHONE_HREF} services={SERVICE_LINKS} areas={AREA_LINKS} />
         </div>
-        <Link href="/quiz" className="md:hidden flex items-center justify-center min-h-10 border-t border-[color:var(--border)] text-[13px] font-medium text-[color:var(--muted)]">Not sure which system? <span aria-hidden className="ml-1">→</span></Link>
+        <Link href="/quiz" prefetch={false} className="md:hidden flex items-center justify-center min-h-10 border-t border-[color:var(--border)] text-[13px] font-medium text-[color:var(--muted)]">Not sure which system? <span aria-hidden className="ml-1">→</span></Link>
       </div>
     </header>
   );
