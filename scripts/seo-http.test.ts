@@ -36,10 +36,10 @@ describe.skipIf(!built)('404 page over HTTP', () => {
 });
 
 describe.skipIf(!built)('security headers', () => {
-  it('sends the baseline headers and a report-only CSP, and the report endpoint answers 204', async () => {
+  it('sends the baseline headers and an enforced CSP, and the report endpoint answers 204', async () => {
     const h = (await get('/')).headers;
     expect(h.get('x-content-type-options')).toBe('nosniff'); expect(h.get('x-frame-options')).toBe('SAMEORIGIN');
-    expect(h.get('content-security-policy-report-only')).toContain("default-src 'self'"); expect(h.get('content-security-policy')).toBeNull();
+    expect(h.get('content-security-policy')).toContain("default-src 'self'"); expect(h.get('content-security-policy-report-only')).toBeNull();
     const r = await fetch(BASE + '/api/csp-report', { method: 'POST', headers: { 'content-type': 'application/csp-report' }, body: JSON.stringify({ 'csp-report': { 'blocked-uri': 'https://x.test', 'effective-directive': 'script-src' } }) });
     expect(r.status).toBe(204);
   });

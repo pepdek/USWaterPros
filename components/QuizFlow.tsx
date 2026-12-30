@@ -217,7 +217,7 @@ export default function QuizFlow() {
       {INTERSTITIAL[screen] && (
         <div className="card p-8 md:p-10 text-center flex flex-col gap-3 !transform-none">
           <span className="mx-auto inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-white text-navy shadow-[0_14px_30px_-18px_rgba(11,37,69,.5)] ring-1 ring-black/[.06]"><Icon name={INTERSTITIAL[screen]![0]} size={36} /></span>
-          <h1 className="!text-[var(--fs-h2)] !leading-[1.08]">{INTERSTITIAL[screen]![1]}</h1>
+          <h1 className="!text-[color:var(--fs-h2)] !leading-[1.08]">{INTERSTITIAL[screen]![1]}</h1>
           <p>{INTERSTITIAL[screen]![2]}</p>
           <div className="flex gap-3 mt-4"><button className={btnBack} onClick={() => go(-1)}>Previous</button><button className={btnNext} onClick={() => go(1)}>Continue</button></div>
         </div>
@@ -225,7 +225,7 @@ export default function QuizFlow() {
 
       {(q || screen === 'q3') && (
         <div className="flex flex-col gap-4">
-          <h1 className="!text-[var(--fs-h2)] !leading-[1.08]">{screen === 'q3' ? 'What water problems do you notice? Select all that apply.' : q!.title}</h1>
+          <h1 className="!text-[color:var(--fs-h2)] !leading-[1.08]">{screen === 'q3' ? 'What water problems do you notice? Select all that apply.' : q!.title}</h1>
           <div className={`grid gap-3 ${q?.cards ? 'sm:grid-cols-2' : ''}`}>
             {(screen === 'q3' ? CONCERNS : q!.options).map(([label, sub, icon]) => {
               const on = screen === 'q3' ? r.waterConcerns?.includes(label) : r[q!.key] === val(label);
@@ -234,7 +234,7 @@ export default function QuizFlow() {
                   className={`tile relative min-h-[64px] p-5 text-left flex flex-col sm:flex-row sm:items-center gap-3 ${on ? 'tile-on' : ''}`}>
                   <span className="shrink-0 text-navy" aria-hidden><Icon name={icon} size={32} /></span>
                   <span className="flex-1"><span className="font-semibold">{label}</span>{sub && <span className="block text-sm font-normal">{sub}</span>}</span>
-                  {screen === 'q3' && <span aria-hidden className={`absolute top-3 right-3 sm:static shrink-0 w-6 h-6 rounded-md border-2 flex items-center justify-center text-[13px] transition-colors ${on ? 'bg-navy border-navy text-white' : 'border-black/25'}`}>{on ? '★' : ''}</span>}
+                  {screen === 'q3' && <span aria-hidden className={`absolute top-3 right-3 sm:static shrink-0 w-6 h-6 rounded-md border-2 flex items-center justify-center text-[13px] transition-colors ${on ? 'bg-navy border-navy text-white' : 'border-black/25'}`}>{on ? '•' : ''}</span>}
                 </button>
               );
             })}
@@ -249,23 +249,23 @@ export default function QuizFlow() {
       {screen === 'result' && (
         <form onSubmit={submit} noValidate className="flex flex-col gap-4">
 <Honeypot />
-          <h1 className="!text-[var(--fs-h2)] !leading-[1.08]">{headline(r.currentSituation)}</h1>
+          <h1 className="!text-[color:var(--fs-h2)] !leading-[1.08]">{headline(r.currentSituation)}</h1>
           <div className="card p-8 md:p-10 !transform-none border-t-4 !border-t-[var(--cta)]">
             {rec.path === 'whole-home' ? (
               <>
                 <p className="eyebrow !py-0">Your recommended system</p>
                 <p className="font-serif text-[30px] font-bold leading-tight text-ink mt-2">{rec.label}</p>
-                <p className="font-mono text-[56px] font-bold leading-none text-ink mt-1">{formatUSD(quote)} <span className="font-sans text-[15px] font-medium text-[#5b6472]">{TAX_NOTE}</span></p>
+                <p className="font-mono text-[56px] font-bold leading-none text-ink mt-1">{formatUSD(quote)} <span className="font-sans text-[15px] font-medium text-[color:var(--muted)]">{TAX_NOTE}</span></p>
                 <ul className="mt-3 flex flex-col gap-1">
-                  {rec.includes.map((i) => <li key={i}><span className="text-cta mr-2" aria-hidden>★</span>{i}</li>)}
-                  {(benefits.length ? benefits : ['Better water at every tap']).map((b) => <li key={b}><span className="text-cta mr-2" aria-hidden>★</span>{b}</li>)}
-                  <li><span className="text-cta mr-2" aria-hidden>★</span>Installation in about 4 hours</li>
-                  {r.householdSize && <li><span className="text-cta mr-2" aria-hidden>★</span>Sized for a household of {r.householdSize}</li>}
+                  {rec.includes.map((i) => <li key={i}><span className="text-cta mr-2" aria-hidden>✓</span>{i}</li>)}
+                  {(benefits.length ? benefits : ['Better water at every tap']).map((b) => <li key={b}><span className="text-cta mr-2" aria-hidden>✓</span>{b}</li>)}
+                  <li><span className="text-cta mr-2" aria-hidden>✓</span>Installation in about 4 hours</li>
+                  {r.householdSize && <li><span className="text-cta mr-2" aria-hidden>✓</span>Sized for a household of {r.householdSize}</li>}
                 </ul>
-                <p className="mt-4 font-semibold text-sm text-[var(--color-accent)]">Optional add-ons, installed on the same visit</p>
+                <p className="mt-4 font-semibold text-sm text-[color:var(--color-accent)]">Optional add-ons, installed on the same visit</p>
                 {(Object.keys(PRICING.addons) as AddonId[]).map((id) => (
                   <label key={id} className="tile flex items-center gap-3 min-h-[60px] px-4 mt-2 cursor-pointer">
-                    <input type="checkbox" className="w-5 h-5 accent-[var(--blue)]" checked={selected.includes(id)} onChange={() => toggleAddon(id)} />
+                    <input type="checkbox" className="w-5 h-5 accent-[color:var(--blue)]" checked={selected.includes(id)} onChange={() => toggleAddon(id)} />
                     <span className="flex-1"><span className="font-semibold">{PRICING.addons[id].label}</span>{rec.suggestedAddons.includes(id) && <span className="ml-2 text-xs bg-ice rounded-full px-2.5 py-1 font-semibold text-navy">Suggested for you</span>}</span>
                     <span className="font-bold">+{formatUSD(PRICING.addons[id].displayPrice)}</span>
                   </label>
@@ -278,7 +278,7 @@ export default function QuizFlow() {
                 <p className="mt-1">We test your water for iron, sulfur and hardness, then recommend the right system. No fixed install price until your results are in.</p>
                 {(Object.keys(PRICING.wellTest) as WellTestId[]).map((id) => (
                   <label key={id} className="tile flex items-center gap-3 min-h-[60px] px-4 mt-2 cursor-pointer">
-                    <input type="radio" name="welltest" className="w-5 h-5 accent-[var(--blue)]" checked={wellTest === id} onChange={() => setWellTest(id)} />
+                    <input type="radio" name="welltest" className="w-5 h-5 accent-[color:var(--blue)]" checked={wellTest === id} onChange={() => setWellTest(id)} />
                     <span className="flex-1 font-semibold">{PRICING.wellTest[id].label}</span>
                     <span className="font-bold">{formatUSD(PRICING.wellTest[id].displayPrice)}</span>
                   </label>
@@ -299,14 +299,14 @@ export default function QuizFlow() {
             <button type="button" className={btnBack} onClick={() => go(-1)}>Previous</button>
             <button className={btnCta} disabled={status === 'loading'}>{status === 'loading' ? 'Sending…' : 'Get My Price'}</button>
           </div>
-          <p className="text-[13px] text-center text-[#5b6472]">Free, no obligation. Your information is private.</p>
+          <p className="text-[13px] text-center text-[color:var(--muted)]">Free, no obligation. Your information is private.</p>
         </form>
       )}
 
       {screen === 'thanks' && (
         <div className="card p-8 md:p-10 text-center flex flex-col gap-3 !transform-none">
-          <div className="mx-auto w-16 h-16 rounded-full bg-navy text-white flex items-center justify-center text-3xl shadow-[0_14px_30px_-14px_rgba(11,37,69,.7)]" aria-hidden>★</div>
-          <h1 className="!text-[var(--fs-h2)] !leading-[1.08]">You’re all set, {contact.name.split(' ')[0]}!</h1>
+          <div className="mx-auto w-16 h-16 rounded-full bg-navy text-white flex items-center justify-center text-3xl shadow-[0_14px_30px_-14px_rgba(11,37,69,.7)]" aria-hidden>✓</div>
+          <h1 className="!text-[color:var(--fs-h2)] !leading-[1.08]">You’re all set, {contact.name.split(' ')[0]}!</h1>
           <p>We’ll {r.communicationPreference === 'Call' ? 'call' : 'text'} you soon with your price and your install options.</p>
         </div>
       )}

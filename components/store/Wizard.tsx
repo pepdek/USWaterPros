@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Honeypot, { hp } from '@/components/Honeypot';
 import Icon from '@/components/Icon';
-import { WIZARD_EVENT, type WizardDetail } from './openWizard';
+import { WIZARD_EVENT, takePendingWizard, type WizardDetail } from './openWizard';
 import { SERVED_AREA, isServedZip } from '@/lib/serviceArea';
 import { TIERS, TAX_NOTE, formatUSD, tierById, type TierId } from '@/lib/pricing';
 import { WINDOWS, bookableRange, isoDay, validOrder } from '@/lib/order';
@@ -34,7 +34,7 @@ const Card = ({ children }: { children: React.ReactNode }) => (
 const Chip = ({ icon, children }: { icon: string; children: React.ReactNode }) => (
   <span className="inline-flex items-center gap-1.5 rounded-full bg-ice border border-black/[.07] px-3 py-1.5 text-[13px] font-medium"><span className="text-navy"><Icon name={icon} size={16} /></span>{children}</span>
 );
-const Label = ({ children }: { children: React.ReactNode }) => <span className="block mb-1.5 text-[13px] font-medium text-[#5b6472]">{children}</span>;
+const Label = ({ children }: { children: React.ReactNode }) => <span className="block mb-1.5 text-[13px] font-medium text-[color:var(--muted)]">{children}</span>;
 
 export default function Wizard() {
   const [open, setOpen] = useState(false);
@@ -59,6 +59,7 @@ export default function Wizard() {
 
   useEffect(() => {
     const onOpen = (e: Event) => {
+      takePendingWizard();
       const d = ((e as CustomEvent).detail ?? {}) as WizardDetail;
       returnTo.current = document.activeElement;
       const area = d.zip ? painForZip(d.zip) : null;
@@ -69,6 +70,8 @@ export default function Wizard() {
       if (!started.current) { started.current = true; trackEvent('tool_start', { tool_name: 'instant_price_wizard' }); }
     };
     window.addEventListener(WIZARD_EVENT, onOpen);
+    const queued = takePendingWizard();
+    if (queued) onOpen(new CustomEvent(WIZARD_EVENT, { detail: queued }));
     return () => window.removeEventListener(WIZARD_EVENT, onOpen);
   }, [zip]);
 
@@ -169,7 +172,7 @@ export default function Wizard() {
         </div>
 
         <div className="flex items-center justify-between gap-3 px-5 py-3">
-          <span className="font-mono text-[22px] font-extrabold uppercase tracking-[.03em] text-ink whitespace-nowrap"><span aria-hidden className="text-cta text-[15px] mr-1 align-[1px]">★</span>US Water Pros</span>
+          <span className="font-serif text-[20px] font-semibold tracking-[-0.02em] text-ink whitespace-nowrap">US Water Pros</span>
           <span className="flex items-center gap-2">
             <button type="button" onClick={reset} className="tap inline-flex items-center gap-1.5 rounded-full bg-white border border-black/[.08] px-3 sm:px-4 min-h-11 text-[14px] font-medium whitespace-nowrap">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M21 12a9 9 0 11-3-6.7L21 8" /><path d="M21 3v5h-5" /></svg>Start over
@@ -193,7 +196,7 @@ export default function Wizard() {
                 <input className={`${input} text-center !text-[22px] font-mono tracking-[.2em]`} inputMode="numeric" maxLength={5} autoComplete="postal-code" placeholder="ZIP code" value={zip} onChange={(e) => setZip(e.target.value.replace(/\D/g, ''))} />
               </label>
               <Err />
-              <p className="mt-3 text-center text-[13px] text-[#5b6472]"><b className="font-semibold text-ink">Free to look.</b> No card, no charge until you confirm a booking.</p>
+              <p className="mt-3 text-center text-[13px] text-[color:var(--muted)]"><b className="font-semibold text-ink">Free to look.</b> No card, no charge until you confirm a booking.</p>
             </Card>
           </>)}
 
@@ -220,12 +223,12 @@ export default function Wizard() {
                 {TIERS.map((x) => (
                   <label key={x.id} className={`tile flex items-center gap-3 !rounded-2xl p-3.5 cursor-pointer min-h-14 ${tier === x.id ? 'tile-on' : ''}`}>
                     <input type="radio" name="tier" className="w-[18px] h-[18px] accent-[#1d1d1f]" checked={tier === x.id} onChange={() => setTier(x.id)} />
-                    <span className="flex-1"><span className="font-medium">{x.name}</span>{x.popular && <span className="ml-2 text-[11px] font-semibold rounded-full bg-ink text-white px-2 py-0.5">Most homes</span>}<span className="wiz-short-hide block text-[14px] font-light text-[#5b6472]">{x.subhead}</span></span>
+                    <span className="flex-1"><span className="font-medium">{x.name}</span>{x.popular && <span className="ml-2 text-[11px] font-semibold rounded-full bg-ink text-white px-2 py-0.5">Most homes</span>}<span className="wiz-short-hide block text-[14px] font-light text-[color:var(--muted)]">{x.subhead}</span></span>
                     <span className="font-mono font-semibold">{formatUSD(x.price)}</span>
                   </label>
                 ))}
               </fieldset>
-              <p className="wiz-short-hide mt-3 text-[13px] text-[#5b6472]">{formatUSD(t.price)} {TAX_NOTE}. {STORE.refund}</p>
+              <p className="wiz-short-hide mt-3 text-[13px] text-[color:var(--muted)]">{formatUSD(t.price)} {TAX_NOTE}. {STORE.refund}</p>
             </Card>
           </>)}
 
@@ -259,11 +262,11 @@ export default function Wizard() {
             <Bot>Here&apos;s your order. Check it over, then pay to lock in your day.</Bot>
             <Card>
               <dl className="flex flex-col gap-2.5">
-                <div className="flex justify-between gap-4"><dt className="text-[#5b6472]">System</dt><dd className="font-medium">{t.name}</dd></div>
-                <div className="flex justify-between gap-4"><dt className="text-[#5b6472]">Install</dt><dd className="font-medium">{date} · {win}</dd></div>
-                <div className="flex justify-between gap-4 border-t border-black/[.08] pt-2.5"><dt className="text-[#5b6472]">Total</dt><dd className="font-mono font-semibold">{formatUSD(t.price)} <span className="font-sans font-normal text-[13px]">{TAX_NOTE}</span></dd></div>
+                <div className="flex justify-between gap-4"><dt className="text-[color:var(--muted)]">System</dt><dd className="font-medium">{t.name}</dd></div>
+                <div className="flex justify-between gap-4"><dt className="text-[color:var(--muted)]">Install</dt><dd className="font-medium">{date} · {win}</dd></div>
+                <div className="flex justify-between gap-4 border-t border-black/[.08] pt-2.5"><dt className="text-[color:var(--muted)]">Total</dt><dd className="font-mono font-semibold">{formatUSD(t.price)} <span className="font-sans font-normal text-[13px]">{TAX_NOTE}</span></dd></div>
               </dl>
-              <p className="mt-3 text-[13px] text-[#5b6472]">{STORE.payment} {STORE.refund}{STORE.refundTerms ? ` ${STORE.refundTerms}` : ''}</p>
+              <p className="mt-3 text-[13px] text-[color:var(--muted)]">{STORE.payment} {STORE.refund}{STORE.refundTerms ? ` ${STORE.refundTerms}` : ''}</p>
               <Err />
             </Card>
           </>)}
@@ -274,12 +277,12 @@ export default function Wizard() {
         {/* Pinned: the main action is always visible, so nobody has to scroll to find it. */}
         <div className="border-t border-black/[.06] bg-white/80 px-5 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] flex flex-col gap-2.5">
           <button type={action.submit ? 'submit' : 'button'} form={action.submit ? FORM : undefined} onClick={action.onClick} disabled={busy} aria-disabled={action.dim || undefined} className={`btn btn-cta w-full ${action.dim ? 'opacity-45' : ''}`} data-autofocus={step === 'waitlist-done' || step === 'pending' ? true : undefined}>{action.label}</button>
-          <a href={SMS_HREF} className="wiz-compose items-center gap-3 rounded-full bg-white border border-black/[.1] pl-4 pr-1.5 min-h-[48px] text-[#5b6472]">
+          <a href={SMS_HREF} className="wiz-compose items-center gap-3 rounded-full bg-white border border-black/[.1] pl-4 pr-1.5 min-h-[48px] text-[color:var(--muted)]">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z" /></svg>
             <span className="flex-1 text-[15px]">Questions? Text us. We reply fast.</span>
             <span aria-hidden className="w-9 h-9 rounded-full bg-navy/10 text-navy inline-flex items-center justify-center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 19V5M5 12l7-7 7 7" /></svg></span>
           </a>
-          <p className="flex flex-wrap items-center justify-center gap-x-4 text-[12px] text-[#5b6472]">
+          <p className="flex flex-wrap items-center justify-center gap-x-4 text-[12px] text-[color:var(--muted)]">
             <span className="inline-flex items-center gap-1.5 whitespace-nowrap"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 118 0v4" /></svg>Checkout secured by <b className="font-semibold text-navy">Stripe</b></span>
             <a href={SMS_HREF} className="wiz-textlink underline font-medium min-h-11 items-center whitespace-nowrap">Questions? Text us</a>
           </p>

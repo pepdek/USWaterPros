@@ -4,13 +4,13 @@ export default function Seal({ className = '' }: { className?: string }) {
   return (
     <svg viewBox="0 0 200 200" aria-hidden className={className}>
       <defs><path id="seal-ring" d="M100 100 m-70 0 a70 70 0 1 1 140 0 a70 70 0 1 1 -140 0" /></defs>
-      <circle cx="100" cy="100" r="96" fill="#0b2545" />
-      <circle cx="100" cy="100" r="90" fill="none" stroke="#fbf8f1" strokeOpacity=".55" strokeWidth="1.5" />
-      <circle cx="100" cy="100" r="52" fill="none" stroke="#fbf8f1" strokeOpacity=".4" strokeWidth="1" />
-      <text fill="#fbf8f1" style={{ fontFamily: 'var(--sign)', fontWeight: 700, fontSize: 16 }}>
-        <textPath href="#seal-ring" startOffset="0" textLength="432" lengthAdjust="spacing">★ LICENSED LOCAL PLUMBERS ★ TACOMA, WASHINGTON ★</textPath>
+      <circle cx="100" cy="100" r="96" fill="var(--fg)" />
+      <circle cx="100" cy="100" r="90" fill="none" stroke="var(--bg)" strokeOpacity=".55" strokeWidth="1.5" />
+      <circle cx="100" cy="100" r="52" fill="none" stroke="var(--bg)" strokeOpacity=".4" strokeWidth="1" />
+      <text fill="var(--bg)" style={{ fontFamily: 'var(--sign)', fontWeight: 700, fontSize: 16 }}>
+        <textPath href="#seal-ring" startOffset="0" textLength="432" lengthAdjust="spacing">• LICENSED LOCAL PLUMBERS • TACOMA, WASHINGTON •</textPath>
       </text>
-      <polygon points={star(100, 100, 30)} fill="#b3202a" />
+      <polygon points={star(100, 100, 30)} fill="var(--accent-hover)" />
     </svg>
   );
 }
