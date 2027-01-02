@@ -127,7 +127,7 @@ const FLAGSHIP_HREF = '/services/whole-home-water-filtration';
 const Pill = ({ href, children }: { href: string; children: React.ReactNode }) => <Link href={href} className="btn btn-cta mt-4">{children}</Link>;
 
 export function PricingTimeline({ s }: { s: Service }) {
-  const days = [['Step 1', 'Get your instant price online'], ['Step 2', 'Pick your install day and pay securely'], ['Install day', 'About 4 hours with a licensed local plumber'], ['Day after', 'System testing completed'], ['Ongoing', `Annual filter replacements, about ${formatUSD(ANNUAL_FILTERS.low)}–${ANNUAL_FILTERS.high} a year`]];
+  const days = [['Step 1', 'See estimated prices online'], ['Step 2', 'Pick a preferred install day and request a quote'], ['Install day', 'About 4 hours with a licensed local plumber'], ['Day after', 'System testing completed'], ['Ongoing', `Annual filter replacements, about ${formatUSD(ANNUAL_FILTERS.low)}–${ANNUAL_FILTERS.high} a year`]];
   const wellSteps = [['Step 1', 'Choose a basic test or the full panel'], ['Step 2', 'We collect the sample and send it to the lab'], ['Step 3', 'We explain your results in plain English'], ['Step 4', 'We recommend a system, and your test fee is credited if you purchase']];
   const addon = s.addon ? PRICING.addons[s.addon] : null;
   return (
