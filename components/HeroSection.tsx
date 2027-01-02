@@ -11,9 +11,9 @@ export default function HeroSection() {
         <div>
           <p className="eyebrow !py-0">Pierce County, WA</p>
           <HeroHeadline />
-          <p className="mt-6 max-w-xl text-[18px] leading-[1.6] text-[color:var(--muted)]">Whole-house water filtration with the price up front. Enter your ZIP, see the systems that fit your water, and book your install online. Handled by licensed local plumbers in Pierce County, WA.</p>
+          <p className="mt-6 max-w-xl text-[18px] leading-[1.6] text-[color:var(--muted)]">Whole-house water filtration with estimated prices shown up front. Enter your ZIP, see the systems that fit your water, and request a quote. Handled by licensed local plumbers in Pierce County, WA.</p>
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <WizardButton className="btn btn-cta !min-h-[52px] !px-7">Get Instant Price</WizardButton>
+            <WizardButton className="btn btn-cta !min-h-[52px] !px-7">Request a quote</WizardButton>
             <a href="#process" className="arrow-link inline-flex min-h-11 items-center gap-1.5 text-[16px] font-medium text-[color:var(--accent-hover)] hover:underline">See how it works <span aria-hidden>›</span></a>
           </div>
           <StatStrip />

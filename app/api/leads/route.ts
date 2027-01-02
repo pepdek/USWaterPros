@@ -19,7 +19,9 @@ export async function POST(req: NextRequest) {
   const isWizard = !isQuiz && b.service_type === 'instant-price';
   const isWait = !isQuiz && b.service_type === 'waitlist';
   const isEmail = !isQuiz && b.service_type === 'email-list';
-  const wTier = isWizard ? tierById(s('tier', 20)) : undefined;
+  const isQuote = !isQuiz && b.service_type === 'quote-request';
+  const wTier = (isWizard || isQuote) ? tierById(s('tier', 20)) : undefined;
+  const quoteMessage = isQuote ? s('message', 1000) : '';
   const tool = isTool ? (() => { const t = (b.tool ?? {}) as Record<string, unknown>; const n = (v: unknown) => (Number.isFinite(Number(v)) ? Number(v) : 0);
     return { name: 'diagnostic', score: n(t.score), waste: n(t.waste), tier: String(t.tier ?? '').slice(0, 20), answers: (Array.isArray(t.answers) ? t.answers : []).slice(0, 10).map((x: unknown) => String(x).slice(0, 20)), sms_opt_in: t.sms_opt_in === true }; })() : null;
   const rec = s('recommendedSystem', 100);
@@ -43,6 +45,7 @@ export async function POST(req: NextRequest) {
     name: s('name', 255) || (isWait ? 'Waitlist' : isEmail ? 'Email list' : 'Water report request'), email: s('email', 255) || null, phone: s('phone', 20) || null,
     zip_code: isQuiz || isTool || isEmail ? null : s('zip_code', 10), service_type: isQuiz ? quizService : s('service_type', 255), page_source: s('page_source', 255),
     ...(isWizard && wTier && { notes: `INSTANT PRICE: ${wTier.name} (${formatUSD(wTier.price)}) viewed. ZIP in service area.` }),
+    ...(isQuote && { notes: `QUOTE REQUEST: ${wTier ? `${wTier.name} (estimate ${formatUSD(wTier.price)})` : s('package', 40) || 'package not specified'}${quoteMessage ? ` | ${quoteMessage}` : ''}` }),
     ...(isWait && { notes: `WAITLIST: ZIP ${s('zip_code', 10)} is outside the service area.` }),
     ...(isEmail && { notes: 'EMAIL LIST: filter-change reminders.' }),
     ip_address: req.headers.get('x-forwarded-for')?.split(',')[0].trim() || null,
@@ -53,14 +56,14 @@ export async function POST(req: NextRequest) {
       notes: `QUIZ${quiz.tags.length ? ' [' + quiz.tags.join(',') + ']' : ''}: ${rec} (${formatUSD(quiz.recommendedPrice)}${quiz.addons.length ? ' incl. add-ons: ' + quiz.addons.join(', ') : ''}) | urgency ${quiz.urgencyPriority} | prefers ${quiz.communicationPreference} | timeline ${quiz.timeline} | household ${quiz.householdSize} | ${quiz.currentSituation} | budget: ${quiz.budgetComfort} | concerns: ${quiz.waterConcerns.join(', ')} | ${quiz.location}`,
     }),
   };
-  const emailRequired = isQuiz || isTool || isEmail || lead.service_type === 'water-report';
+  const emailRequired = isQuiz || isTool || isEmail || isQuote || lead.service_type === 'water-report';
   const emailOk = lead.email ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email) : !emailRequired;
   const digits = (lead.phone ?? '').replace(/\D/g, '').length;
-  const phoneOk = isEmail ? true : (isWizard ? digits >= 10 : isWait ? digits >= 10 || !!lead.email : !(isQuiz || tool?.sms_opt_in) || digits >= 10);
+  const phoneOk = isEmail ? true : (isWizard || isQuote ? digits >= 10 : isWait ? digits >= 10 || !!lead.email : !(isQuiz || tool?.sms_opt_in) || digits >= 10);
   const zipOk = isQuiz || isTool || isEmail || /^\d{5}$/.test(lead.zip_code ?? '');
   if (lead.name.length < 2 || !emailOk || !phoneOk || !zipOk
-    || (isWizard && (!wTier || !isServedZip(lead.zip_code ?? ''))) || (isWait && isServedZip(lead.zip_code ?? ''))
-    || !(isQuiz || isTool || isWizard || isWait || isEmail || lead.service_type === 'water-report' || SERVICES.some((x) => x.slug === lead.service_type))) {
+    || (isWizard && (!wTier || !isServedZip(lead.zip_code ?? ''))) || (isQuote && !wTier) || (isWait && isServedZip(lead.zip_code ?? ''))
+    || !(isQuiz || isTool || isWizard || isWait || isEmail || isQuote || lead.service_type === 'water-report' || SERVICES.some((x) => x.slug === lead.service_type))) {
     return NextResponse.json({ success: false, error: 'invalid' }, { status: 400 });
   }
   // RLS lets the public site insert new leads only; everything else needs an admin login.
@@ -68,6 +71,6 @@ export async function POST(req: NextRequest) {
   if (error) { console.error(error); return NextResponse.json({ success: false, error: 'db' }, { status: 500 }); }
 
   // Owner email (Resend or SendGrid, see lib/mail.ts). Failure never blocks the lead.
-  await sendMail(`New lead: ${lead.service_type} (${lead.zip_code})`, `${lead.name}\n${lead.email}\n${lead.phone ?? ''}\n${lead.zip_code}`);
+  await sendMail(`New lead: ${lead.service_type} (${lead.zip_code})`, `${lead.name}\n${lead.email}\n${lead.phone ?? ''}\n${lead.zip_code}${'notes' in lead && lead.notes ? `\n${lead.notes}` : ''}`);
   return NextResponse.json({ ok: true, success: true, leadId: lead.id });
 }

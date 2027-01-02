@@ -22,7 +22,7 @@ export function ServiceHero({ s }: { s: Service }) {
           <Breadcrumb items={[{ label: 'Services', href: '/#services' }, { label: s.name }]} />
           <h1 className="!text-white">{s.h1}</h1>
           <p className="mt-4 text-white font-semibold">{s.sub}</p>
-          <WizardButton className="btn btn-cta mt-6 w-full md:w-auto">Get Instant Price</WizardButton>
+          <WizardButton className="btn btn-cta mt-6 w-full md:w-auto">Request a quote</WizardButton>
           <p className="mt-3 text-sm text-white font-semibold">No credit card | Licensed local plumber | 15 minutes | Fixed price quote</p>
         </div>
         <div className="relative rounded-[32px] bg-white/90 backdrop-blur-xl h-56 md:h-auto md:aspect-[4/3] shadow-[0_50px_90px_-40px_rgba(0,0,0,.7)]">
@@ -69,7 +69,7 @@ export function ContaminationChart({ s }: { s: Service }) {
           </li>
         ))}
       </ul>
-      <p className="mt-3 text-xs">Results depend on your water. We tell you what to expect before you pay.</p>
+      <p className="mt-3 text-xs">Results depend on your water. We tell you what to expect before you commit.</p>
     </section>
   );
 }
@@ -240,10 +240,10 @@ export function CTASection() {
       <div className="mx-auto max-w-3xl px-4">
         <h2 className="!text-white">Ready to Improve Your Water?</h2>
         <div className="mt-6 grid gap-3 sm:grid-cols-2">
-          <WizardButton className="btn btn-cta">Get Instant Price</WizardButton>
+          <WizardButton className="btn btn-cta">Request a quote</WizardButton>
           <a href={PHONE_HREF} className="btn btn-secondary">{PHONE}</a>
         </div>
-        <p className="mt-4 text-sm text-white font-semibold">✓ Instant price | ✓ Licensed local plumbers | ✓ Pay up front | ✓ 100% refundable</p>
+        <p className="mt-4 text-sm text-white font-semibold">✓ Estimated price | ✓ Licensed local plumbers | ✓ Request a quote | ✓ 100% refundable</p>
       </div>
     </section>
   );

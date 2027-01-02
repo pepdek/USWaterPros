@@ -7,7 +7,7 @@ export const siteCopy = {
     sub: 'We looked everywhere. Under the sink, behind the water heater, even in the crawlspace. Nothing.',
     small: 'Good news: your water is easier to find than this page. Enter your ZIP and we’ll show you your fixed price.',
     zipLabel: 'Your ZIP code',
-    primary: 'Get Instant Price',
+    primary: 'Request a quote',
     links: [['See how it works', '/#process'], ['Our systems', '/pricing']] as [string, string][],
     textUs: `Text us: ${PHONE}`,
     // One of these shows at random on each load. The first is what you see with JavaScript off.

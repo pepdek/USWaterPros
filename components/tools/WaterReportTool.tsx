@@ -64,7 +64,7 @@ export default function WaterReportTool() {
             <>
               <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4" data-track-source="tool_report_header">
                 <div><p className="text-sm font-semibold !p-0 text-navy">Report card · {shown}</p><h3>{profile.area}</h3><p>{profile.supply}</p></div>
-                <WizardButton className="btn btn-cta shrink-0 !whitespace-normal !h-auto py-3 text-center">Get Instant Price</WizardButton>
+                <WizardButton className="btn btn-cta shrink-0 !whitespace-normal !h-auto py-3 text-center">Request a quote</WizardButton>
               </div>
               <ul className="flex flex-col divide-y divide-black/10">
                 {profile.rows.map((r) => (
@@ -107,7 +107,7 @@ export default function WaterReportTool() {
           )}
           <div className="rounded-3xl bg-navy text-white p-6 sm:p-8 flex flex-col gap-3" data-track-source="tool_report_result">
             <p className="!p-0 font-semibold text-white">Curious what your own tap looks like? Get your price in about a minute.</p>
-            <WizardButton className="btn btn-cta self-start !whitespace-normal !h-auto py-3 text-center">Get Instant Price</WizardButton>
+            <WizardButton className="btn btn-cta self-start !whitespace-normal !h-auto py-3 text-center">Request a quote</WizardButton>
             <p className="!p-0 text-sm text-white/90">Call or text us directly. We’re local. <a className="underline font-semibold" href={PHONE_HREF}>{PHONE}</a> · <a className="underline font-semibold" href={SMS_HREF}>Text us</a></p>
             <Link href="/services/whole-home-water-filtration" className="text-sm text-white underline font-semibold">See our flagship filtration plans: from {flagshipPrice} {TAX_NOTE} →</Link>
           </div>

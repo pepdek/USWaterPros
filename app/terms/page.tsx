@@ -26,7 +26,7 @@ export default function Terms() {
 
       <h2>Orders and payment</h2>
       <ul>
-        <li>When you order a system on the site, you pay the full price up front by card. Payments are processed by Stripe. We never see or store your card number.</li>
+        <li>Online payment is paused. Request a quote on the site and we will follow up. Prices shown are estimates. Past card payments were processed by Stripe; we never see or store card numbers.</li>
         <li>Every order is 100% refundable.</li>
         <li>Prices are installed prices and include tax. If your home needs something different, such as long pipe runs, a crawlspace, or buried lines, we tell you before you commit.</li>
         <li>We text you to confirm your install time by the end of the next business day. A licensed local plumber performs the installation.</li>

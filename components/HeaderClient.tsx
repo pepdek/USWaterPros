@@ -66,7 +66,7 @@ export default function HeaderClient({ phone, phoneHref, services, areas }: { ph
           <svg className="2xl:hidden" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8.1 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z" /></svg>
           <span className="hidden 2xl:inline">{phone}</span>
         </a>
-        <WizardButton className="btn btn-sm btn-cta hidden md:inline-flex">Get Instant Price</WizardButton>
+        <WizardButton className="btn btn-sm btn-cta hidden md:inline-flex">Request a quote</WizardButton>
         <button ref={menuBtn} type="button" aria-label="Open menu" aria-expanded={menu} onClick={() => setMenu(true)}
           className="tap md:hidden inline-flex min-h-12 min-w-12 items-center justify-center rounded-[12px] text-ink">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
@@ -81,7 +81,7 @@ export default function HeaderClient({ phone, phoneHref, services, areas }: { ph
             </button>
           </div>
           <div className="mx-auto max-w-6xl px-4 pb-10 flex flex-col gap-8">
-            <WizardButton className="btn btn-cta">Get Instant Price →</WizardButton>
+            <WizardButton className="btn btn-cta">Request a quote →</WizardButton>
             {([['Services', services], ['Service Areas', areas]] as [string, [string, string][]][]).map(([h, links]) => (
               <div key={h}>
                 <p className="text-xl font-semibold text-ink">{h}</p>

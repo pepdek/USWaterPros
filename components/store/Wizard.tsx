@@ -12,8 +12,8 @@ import { PAIN, painForZip } from '@/lib/pain';
 import { getAttribution, trackEvent } from '@/lib/analytics/track';
 
 // One question per screen, each short enough to fit without scrolling. The main button is pinned at the bottom so it is always in reach.
-type Step = 'zip' | 'waitlist' | 'waitlist-done' | 'system' | 'contact' | 'schedule' | 'pay' | 'pending';
-const STEP_NO: Record<Step, number> = { zip: 1, waitlist: 1, 'waitlist-done': 1, system: 2, contact: 3, schedule: 4, pay: 5, pending: 5 };
+type Step = 'zip' | 'waitlist' | 'waitlist-done' | 'system' | 'contact' | 'schedule' | 'quote' | 'quoted';
+const STEP_NO: Record<Step, number> = { zip: 1, waitlist: 1, 'waitlist-done': 1, system: 2, contact: 3, schedule: 4, quote: 5, quoted: 5 };
 const FORM = 'wiz-form';
 
 const post = (url: string, body: unknown) =>
@@ -47,6 +47,7 @@ export default function Wizard() {
   const [date, setDate] = useState('');
   const [win, setWin] = useState<(typeof WINDOWS)[number]>('Morning');
   const [address, setAddress] = useState('');
+  const [message, setMessage] = useState('');
   const [leadId, setLeadId] = useState('');
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
@@ -55,7 +56,7 @@ export default function Wizard() {
   const returnTo = useRef<Element | null>(null);
 
   const close = useCallback(() => { setOpen(false); (returnTo.current as HTMLElement | null)?.focus?.(); }, []);
-  const reset = () => { setStep('zip'); setZip(''); setTier('complete'); setName(''); setPhone(''); setEmail(''); setDate(''); setWin('Morning'); setAddress(''); setLeadId(''); setErr(''); };
+  const reset = () => { setStep('zip'); setZip(''); setTier('complete'); setName(''); setPhone(''); setEmail(''); setDate(''); setWin('Morning'); setAddress(''); setMessage(''); setLeadId(''); setErr(''); };
 
   useEffect(() => {
     const onOpen = (e: Event) => {
@@ -133,17 +134,21 @@ export default function Wizard() {
       setBusy(false);
       if (!r.ok) return setErr('Something went wrong. Please try again or text us.');
       setLeadId(String(r.json.leadId ?? leadId));
-      return setStep('pay');
+      return setStep('quote');
     }
-  }
-
-  async function pay() {
-    setBusy(true); setErr('');
-    const r = await post('/api/checkout', { leadId, tier, email });
-    setBusy(false);
-    if (!r.ok) return setErr('Payment could not start. Please try again or text us.');
-    if (r.json.payment === 'redirect' && typeof r.json.url === 'string') { window.location.assign(r.json.url); return; }
-    setStep('pending');
+    if (step === 'quote') {
+      if (name.trim().length < 2) return setErr('Enter your name.');
+      if (!mail(email)) return setErr('Enter a valid email so we can send your quote.');
+      if (digits(phone).length < 10) return setErr('Enter a 10-digit mobile number.');
+      setBusy(true);
+      const note = [message.trim(), date ? `Preferred install ${date} ${win}` : '', address ? `Address: ${address}` : ''].filter(Boolean).join(' | ');
+      const r = await post('/api/leads', { service_type: 'quote-request', tier, name, phone, email, zip_code: zip, message: note, page_source: location.pathname, attribution: getAttribution() });
+      setBusy(false);
+      if (!r.ok) return setErr('Something went wrong. Please try again or text us.');
+      trackEvent('lead_form_submission', { service: 'quote-request', form_type: 'quote_request', quiz_completed: false });
+      window.dispatchEvent(new Event('lead-submitted'));
+      return setStep('quoted');
+    }
   }
 
   const Err = () => (err ? <p role="alert" className="mt-3 text-coral font-medium text-[13px]">{err}</p> : null);
@@ -155,8 +160,8 @@ export default function Wizard() {
     : step === 'waitlist' ? { label: busy ? 'Sending…' : 'Join the waitlist', submit: true }
     : step === 'system' ? { label: 'Continue →', submit: true }
     : step === 'contact' ? { label: busy ? 'Saving…' : 'Continue →', submit: true }
-    : step === 'schedule' ? { label: busy ? 'Saving…' : 'Continue to payment →', submit: true }
-    : step === 'pay' ? { label: busy ? 'Opening payment…' : `Pay ${formatUSD(t.price)} securely →`, onClick: pay }
+    : step === 'schedule' ? { label: busy ? 'Saving…' : 'Continue to quote →', submit: true }
+    : step === 'quote' ? { label: busy ? 'Sending…' : 'Request a quote', submit: true }
     : { label: 'Close', onClick: close };
 
   const said: string[] = [];
@@ -166,7 +171,7 @@ export default function Wizard() {
 
   return (
     <div className="fixed inset-0 z-[80] bg-[#0e212b]/45 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4" onClick={close}>
-      <div ref={dialog} role="dialog" aria-modal="true" aria-label="Get your instant price" className="wiz bg-[#f7f2e6]/95 backdrop-blur-2xl w-full sm:max-w-[600px] max-h-[100dvh] sm:max-h-[min(92dvh,760px)] rounded-t-[32px] sm:rounded-[32px] shadow-[0_60px_120px_-40px_rgba(0,0,0,.6)] ring-1 ring-white/60 flex flex-col overflow-hidden" onClick={(e) => e.stopPropagation()}>
+      <div ref={dialog} role="dialog" aria-modal="true" aria-label="Request a quote" className="wiz bg-[#f7f2e6]/95 backdrop-blur-2xl w-full sm:max-w-[600px] max-h-[100dvh] sm:max-h-[min(92dvh,760px)] rounded-t-[32px] sm:rounded-[32px] shadow-[0_60px_120px_-40px_rgba(0,0,0,.6)] ring-1 ring-white/60 flex flex-col overflow-hidden" onClick={(e) => e.stopPropagation()}>
         <div className="flex gap-1 px-5 pt-3" role="progressbar" aria-valuemin={1} aria-valuemax={5} aria-valuenow={STEP_NO[step]} aria-label={`Step ${STEP_NO[step]} of 5`}>
           {[1, 2, 3, 4, 5].map((n) => <span key={n} className={`h-1 flex-1 rounded-full ${n <= STEP_NO[step] ? 'bg-ink' : 'bg-black/[.08]'}`} />)}
         </div>
@@ -196,7 +201,7 @@ export default function Wizard() {
                 <input className={`${input} text-center !text-[22px] font-mono tracking-[.2em]`} inputMode="numeric" maxLength={5} autoComplete="postal-code" placeholder="ZIP code" value={zip} onChange={(e) => setZip(e.target.value.replace(/\D/g, ''))} />
               </label>
               <Err />
-              <p className="mt-3 text-center text-[13px] text-[color:var(--muted)]"><b className="font-semibold text-ink">Free to look.</b> No card, no charge until you confirm a booking.</p>
+              <p className="mt-3 text-center text-[13px] text-[color:var(--muted)]"><b className="font-semibold text-ink">Free to look.</b> Prices shown are estimates. Online payment is paused.</p>
             </Card>
           </>)}
 
@@ -258,32 +263,36 @@ export default function Wizard() {
             </Card>
           </>)}
 
-          {step === 'pay' && (<>
-            <Bot>Here&apos;s your order. Check it over, then pay to lock in your day.</Bot>
+          {step === 'quote' && (<>
+            <Bot>Online payment is paused. Request a quote and we will follow up. The price below is an estimate.</Bot>
             <Card>
               <dl className="flex flex-col gap-2.5">
                 <div className="flex justify-between gap-4"><dt className="text-[color:var(--muted)]">System</dt><dd className="font-medium">{t.name}</dd></div>
                 <div className="flex justify-between gap-4"><dt className="text-[color:var(--muted)]">Install</dt><dd className="font-medium">{date} · {win}</dd></div>
-                <div className="flex justify-between gap-4 border-t border-black/[.08] pt-2.5"><dt className="text-[color:var(--muted)]">Total</dt><dd className="font-mono font-semibold">{formatUSD(t.price)} <span className="font-sans font-normal text-[13px]">{TAX_NOTE}</span></dd></div>
+                <div className="flex justify-between gap-4 border-t border-black/[.08] pt-2.5"><dt className="text-[color:var(--muted)]">Estimate</dt><dd className="font-mono font-semibold">{formatUSD(t.price)} <span className="font-sans font-normal text-[13px]">{TAX_NOTE}</span></dd></div>
               </dl>
-              <p className="mt-3 text-[13px] text-[color:var(--muted)]">{STORE.payment} {STORE.refund}{STORE.refundTerms ? ` ${STORE.refundTerms}` : ''}</p>
+              <div className="mt-4 flex flex-col gap-3">
+                {!mail(email) && <label><Label>Email</Label><input className={input} type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} /></label>}
+                <label><Label>Message</Label><textarea className={`${input} min-h-[88px]`} value={message} onChange={(e) => setMessage(e.target.value)} /></label>
+              </div>
+              <p className="mt-3 text-[13px] text-[color:var(--muted)]">{STORE.payment}</p>
               <Err />
             </Card>
           </>)}
 
-          {step === 'pending' && <Bot>We have your {t.name} order for {date}. We&apos;ll text you a secure payment link shortly. Nothing is charged until you pay it, and every order is {STORE.refund.toLowerCase()}</Bot>}
+          {step === 'quoted' && <Bot>We received your quote request for {t.name}. We will follow up by email or text. Prices shown are estimates.</Bot>}
         </form>
 
         {/* Pinned: the main action is always visible, so nobody has to scroll to find it. */}
         <div className="border-t border-black/[.06] bg-white/80 px-5 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] flex flex-col gap-2.5">
-          <button type={action.submit ? 'submit' : 'button'} form={action.submit ? FORM : undefined} onClick={action.onClick} disabled={busy} aria-disabled={action.dim || undefined} className={`btn btn-cta w-full ${action.dim ? 'opacity-45' : ''}`} data-autofocus={step === 'waitlist-done' || step === 'pending' ? true : undefined}>{action.label}</button>
+          <button type={action.submit ? 'submit' : 'button'} form={action.submit ? FORM : undefined} onClick={action.onClick} disabled={busy} aria-disabled={action.dim || undefined} className={`btn btn-cta w-full ${action.dim ? 'opacity-45' : ''}`} data-autofocus={step === 'waitlist-done' || step === 'quoted' ? true : undefined}>{action.label}</button>
           <a href={SMS_HREF} className="wiz-compose items-center gap-3 rounded-full bg-white border border-black/[.1] pl-4 pr-1.5 min-h-[48px] text-[color:var(--muted)]">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z" /></svg>
             <span className="flex-1 text-[15px]">Questions? Text us. We reply fast.</span>
             <span aria-hidden className="w-9 h-9 rounded-full bg-navy/10 text-navy inline-flex items-center justify-center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 19V5M5 12l7-7 7 7" /></svg></span>
           </a>
           <p className="flex flex-wrap items-center justify-center gap-x-4 text-[12px] text-[color:var(--muted)]">
-            <span className="inline-flex items-center gap-1.5 whitespace-nowrap"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 118 0v4" /></svg>Checkout secured by <b className="font-semibold text-navy">Stripe</b></span>
+            <span className="inline-flex items-center gap-1.5 whitespace-nowrap">Online payment is paused. Request a quote.</span>
             <a href={SMS_HREF} className="wiz-textlink underline font-medium min-h-11 items-center whitespace-nowrap">Questions? Text us</a>
           </p>
         </div>

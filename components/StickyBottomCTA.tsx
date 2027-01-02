@@ -7,14 +7,14 @@ export default function StickyBottomCTA() {
       <p className="text-[22px] font-semibold mb-4 md:mb-0">See your price in under a minute</p>
       <div className="flex flex-col items-center gap-2 md:items-end">
         <div className="flex gap-2 w-full md:hidden">
-          <WizardButton className="btn btn-cta flex-1">Get Instant Price</WizardButton>
+          <WizardButton className="btn btn-cta flex-1">Request a quote</WizardButton>
           <a href={SMS_HREF} className="btn btn-secondary flex-1">Text us</a>
         </div>
         <div className="hidden md:flex gap-3">
-          <WizardButton className="btn btn-cta">Get Instant Price</WizardButton>
+          <WizardButton className="btn btn-cta">Request a quote</WizardButton>
           <a href={SMS_HREF} className="btn btn-secondary">Text us</a>
         </div>
-        <span className="text-xs opacity-80">Pay up front, 100% refundable</span>
+        <span className="text-xs opacity-80">Request a quote. Prices are estimates.</span>
       </div>
     </div>
   );

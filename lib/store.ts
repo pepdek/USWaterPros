@@ -2,9 +2,9 @@ import { ANNUAL_FILTERS, TIERS, formatUSD } from './pricing';
 
 // Store copy that other pages repeat. Edit here once.
 export const STORE = {
-  cta: 'Get Instant Price',
+  cta: 'Request a quote',
   secondary: 'Text us',
-  payment: 'You pay the full price up front, by card, through Stripe.',
+  payment: 'Online payment is paused. Request a quote and we will follow up. Prices shown are estimates.',
   refund: '100% refundable.',
   // VERIFY: exact refund terms (until when, how long it takes, anything not covered). Left empty on purpose; shown when filled in.
   refundTerms: '',
