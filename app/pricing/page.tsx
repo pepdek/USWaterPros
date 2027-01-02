@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import ProductCards from '@/components/store/ProductCards';
 import WizardButton from '@/components/store/WizardButton';
+import QuoteForm from '@/components/QuoteForm';
 import { Band, FaqGroup } from '@/components/service';
 import { PRICING, TIERS, TAX_NOTE, formatUSD } from '@/lib/pricing';
 import { STORE } from '@/lib/store';
@@ -10,13 +11,13 @@ import { breadcrumbsLd } from '@/lib/ld';
 
 export const metadata: Metadata = {
   title: `Pricing: ${STORE.from} to ${STORE.to} Installed | US Water Pros`,
-  description: `Three whole-home water systems, ${STORE.from} to ${STORE.to}, installed and tax included. Pay up front, ${STORE.refund.toLowerCase()} Pierce County, WA.`,
+  description: `Three whole-home water systems, ${STORE.from} to ${STORE.to}, installed and tax included. Prices are estimates. Request a quote. Pierce County, WA.`,
   alternates: { canonical: '/pricing' },
 };
 
 const FAQ: [string, string][] = [
-  ['Which system should I pick?', 'Complete fits most homes. Essential is for soft-water city homes that mainly want better taste and no chlorine. Iron-Free is for orange or brown staining and a metallic taste. Not sure? Choose Complete, and text us before you pay if you want a second opinion.'],
-  ['When do I pay?', `${STORE.payment} You pick your install day first, then pay to lock it in.`],
+  ['Which system should I pick?', 'Complete fits most homes. Essential is for soft-water city homes that mainly want better taste and no chlorine. Iron-Free is for orange or brown staining and a metallic taste. Not sure? Choose Complete, and text us if you want a second opinion.'],
+  ['How do I get a quote?', `${STORE.payment} You can pick a preferred install day when you request a quote.`],
   ['Can I get my money back?', `Yes. Every order is ${STORE.refund.toLowerCase()}${STORE.refundTerms ? ` ${STORE.refundTerms}` : ''}`],
   ['Who installs it?', 'A licensed local plumber. It takes about 4 hours on site, and the system is tested before the plumber leaves.'],
   ['Do I need to be home?', 'Someone should be there to let the plumber in and see the walkthrough at the end.'],
@@ -52,11 +53,11 @@ export default function Pricing() {
       <section className="bg-surge">
         <div className="mx-auto max-w-6xl px-4 py-14 md:py-20">
           <h1 className="!text-white">Pricing</h1>
-          <p className="!text-white mt-4 md:text-lg max-w-2xl">Three systems. One price for each, {TAX_NOTE}. Pick one, choose your install day, and pay up front. {STORE.refund}</p>
+          <p className="!text-white mt-4 md:text-lg max-w-2xl">Three systems. One estimated price for each, {TAX_NOTE}. Pick one and request a quote. Online payment is paused.</p>
         </div>
       </section>
 
-      <Band><ProductCards headingAs="h2" id="cards" caption="All-in starting price" showAvg /><p className="!py-0 -mt-10 text-center text-[14px] font-light text-[color:var(--muted)]">Benefits depend on your home&apos;s water. We tell you what to expect before you pay.</p></Band>
+      <Band><ProductCards headingAs="h2" id="cards" caption="Estimated installed price" showAvg /><p className="!py-0 -mt-10 text-center text-[14px] font-light text-[color:var(--muted)]">Benefits depend on your home&apos;s water. We tell you what to expect before you commit.</p></Band>
 
       <Band tone="ice">
         <div className="grid gap-6 md:gap-8 md:grid-cols-2 md:items-stretch">
@@ -69,7 +70,7 @@ export default function Pricing() {
           </section>
           <section aria-labelledby="exc-h" className="panel p-7 md:p-9">
             <h2 id="exc-h" className="!text-[30px]">What&apos;s not included</h2>
-            <p className="!py-0 mt-1 font-light text-[color:var(--muted)]">So there are no surprises after you pay.</p>
+            <p className="!py-0 mt-1 font-light text-[color:var(--muted)]">So there are no surprises after you commit.</p>
             <ul className="mt-6 flex flex-col gap-3.5">
               {EXCLUDED.map((i) => <li key={i} className="flex gap-3"><span className="mt-0.5 shrink-0 font-bold text-[color:var(--muted)]" aria-hidden>–</span><span className="font-light"><span className="sr-only">Not included: </span>{i}</span></li>)}
             </ul>
@@ -80,16 +81,17 @@ export default function Pricing() {
 
       <Band tone="ice">
         <div className="max-w-3xl">
-          <h2>How and when you pay</h2>
+          <h2>How to request a quote</h2>
           <ol className="mt-6 flex flex-col gap-4 list-decimal pl-6">
             <li>Enter your ZIP and pick a system.</li>
-            <li>Choose your install day.</li>
-            <li>Pay the full price by card on a secure Stripe page. We never see your card number.</li>
-            <li>{STORE.confirm} A licensed local plumber installs it.</li>
+            <li>Choose a preferred install day.</li>
+            <li>Request a quote. Online payment is paused, and prices shown are estimates.</li>
+            <li>We follow up to confirm the details. A licensed local plumber installs it.</li>
           </ol>
           <h3 className="mt-8 text-xl">Our refund promise</h3>
           <p className="mt-2">Every order is {STORE.refund.toLowerCase()} {STORE.refundTerms}</p>
-          <div className="mt-8"><WizardButton>Get Instant Price</WizardButton></div>
+          <div className="mt-8"><WizardButton>Request a quote</WizardButton></div>
+          <div className="mt-10" id="quote"><QuoteForm /></div>
         </div>
       </Band>
 

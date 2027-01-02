@@ -13,7 +13,7 @@ export function GET() {
 
 > Local whole-home water filtration company. Installs in Pierce County, WA (Tacoma, Puyallup, Gig Harbor and nearby); other areas join a waitlist. Phone or text: ${PHONE}.
 
-${TIERS.map((x) => `${x.name} ${formatUSD(x.price)}`).join(', ')}, installed and tax included. Pay up front, 100% refundable. Get an instant price at ${BASE}/pricing. A licensed local plumber installs it. Pierce County, WA.
+${TIERS.map((x) => `${x.name} ${formatUSD(x.price)}`).join(', ')}, installed and tax included. Prices are estimates. Request a quote at ${BASE}/pricing. Online payment is paused. A licensed local plumber installs it. Pierce County, WA.
 
 ## Services
 ${SERVICES.map((s) => `- [${s.name}](${BASE}/services/${s.slug}): ${s.summary}`).join('\n')}

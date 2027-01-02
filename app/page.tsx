@@ -21,7 +21,7 @@ import Image from 'next/image';
 
 const STEPS = [
   ['Pick your system', 'Enter your ZIP, see the exact price for your home, and choose the system that fits your water.'],
-  ['Choose your day and pay', `Pick an install day and pay up front by card. Every order is ${STORE.refund.toLowerCase()} ${STORE.confirm}`],
+  ['Choose your day and request a quote', `Pick a preferred install day and request a quote. Prices shown are estimates. ${STORE.confirm}`],
   ['A licensed local plumber installs it', 'About 4 hours on site. The plumber tests it before they leave and walks you through how it works.'],
 ];
 

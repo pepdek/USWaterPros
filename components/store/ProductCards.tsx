@@ -27,7 +27,7 @@ export default function ProductCards({ id, variant = 'full', caption, showAvg = 
             </ul>
           )}
           <div className="mt-auto flex flex-col gap-3">
-            <WizardButton tier={t.id} className="btn btn-cta w-full">Get Instant Price<span className="sr-only"> for {t.name}</span></WizardButton>
+            <WizardButton tier={t.id} className="btn btn-cta w-full">Request a quote<span className="sr-only"> for {t.name}</span></WizardButton>
             {showAvg && <p className="!py-0 text-center text-[14px] text-[color:var(--muted)]">Avg total price in 2026 is {formatUSD(avgTotal(t.id))}</p>}
           </div>
         </li>

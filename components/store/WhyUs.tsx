@@ -6,7 +6,7 @@ const BENEFITS: [string, string, string][] = [
   ['tag', 'Instant online pricing', 'What you see online is the price you pay. No in-person estimates. If your home needs something different, we tell you before you commit.'],
   ['calendar', 'Easy online scheduling', 'Pick your install day online. A licensed local plumber installs it in about 4 hours, on the day you pick.'],
   ['wrench', 'Licensed, background-checked pros', 'Every install is done by a licensed local plumber from our vetted list.'],
-  ['refund', '100% refundable checkout', `Pay up front with confidence. Every order is ${STORE.refund.toLowerCase()} Checkout is secured by Stripe.`],
+  ['refund', '100% refundable', `Request a quote with confidence. Every order is ${STORE.refund.toLowerCase()} Online payment is paused.`],
 ];
 
 function Phone() {
@@ -28,7 +28,7 @@ function Phone() {
             <p className="!py-0 text-[12px] font-medium text-[color:var(--muted)]">Your price, installed</p>
             <p className="!py-0 font-mono text-[40px] font-semibold leading-none text-ink">{price}</p>
           </div>
-          <div className="mt-4 rounded-[12px] bg-[color:var(--accent-hover)] py-3.5 text-center font-sans text-[16px] font-semibold text-white">Checkout</div>
+          <div className="mt-4 rounded-[12px] bg-[color:var(--accent-hover)] py-3.5 text-center font-sans text-[16px] font-semibold text-white">Request a quote</div>
         </div>
       </div>
     </div>

@@ -95,7 +95,7 @@ export default async function LocationPage({ params }: Props) {
               <div key={c} id={id(c)} className="card p-8 md:p-10 scroll-mt-20">
                 <h3 className="text-xl">{CITIES.some((x) => x.name === c) ? <a href={`/services/whole-home-water-filtration-${id(c)}`} className="underline">{c}, {l.state}</a> : <>{c}, {l.state}</>}</h3>
                 <p className="mt-2">{note}</p>
-                <WizardButton className="font-semibold text-ink underline min-h-12 inline-flex items-center">Get an instant price in {c} →</WizardButton>
+                <WizardButton className="font-semibold text-ink underline min-h-12 inline-flex items-center">Request a quote in {c} →</WizardButton>
               </div>
             ))}
           </div>

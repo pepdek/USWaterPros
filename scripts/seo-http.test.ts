@@ -30,7 +30,7 @@ describe.skipIf(!built)('404 page over HTTP', () => {
     expect(html).toContain('This page went down the drain.');
     expect(html).toMatch(/<meta name="robots" content="noindex, follow"/);
     expect(html).not.toMatch(/rel="canonical"/);
-    expect(html).toContain('Get Instant Price');
+    expect(html).toContain('Request a quote');
   });
   it('is not in the sitemap', async () => { expect(await (await get('/sitemap.xml')).text()).not.toMatch(/404|not-found/); });
 });
